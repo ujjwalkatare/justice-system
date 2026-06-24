@@ -203,7 +203,6 @@ pip install -r requirements.txt
 
 **Ujjwal Katare**
 
-[![GitHub](https://img.shields.io/badge/GitHub-ujjwalkatare-black?style=flat&logo=github)](https://github.com/ujjwalkatare)
 
 ---
 
