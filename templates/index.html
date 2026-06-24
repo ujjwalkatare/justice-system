@@ -1,0 +1,139 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<!-- Hero Section -->
+<section id="hero" class="hero section dark-background">
+  <img src="{% static 'img/bg_1.jpg' %}" class="hero-bg" />
+
+  <div class="container text-center">
+    <div class="hero-content">
+      <h1>Justice Intelligence System</h1>
+
+      <p>
+        A modern justice platform using Blockchain and Machine Learning to
+        ensure transparency in legal processes, case tracking, and intelligent
+        decision support for law enforcement.
+      </p>
+
+      <a href="#about" class="btn-get-started mt-3"> Explore System </a>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about section">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-6">
+        <h3>About Justice Intelligence Platform</h3>
+
+        <img src="{% static 'img/practice-1.jpg' %}" class="img-fluid rounded-4 mb-4" />
+
+        <p>
+          The Justice Intelligence System integrates Blockchain technology with
+          Machine Learning to build a secure and transparent legal ecosystem.
+        </p>
+
+        <p>
+          Every legal activity such as complaint registration, case updates, and
+          evidence records are stored on blockchain ensuring immutability and
+          transparency.
+        </p>
+      </div>
+
+      <div class="col-lg-6">
+        <p class="fst-italic">
+          Transforming legal systems using Artificial Intelligence and
+          Blockchain.
+        </p>
+
+        <ul>
+          <li>
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Secure legal records using blockchain technology.</span>
+          </li>
+
+          <li>
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Machine Learning based case prediction.</span>
+          </li>
+
+          <li>
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Fraud detection in legal case management.</span>
+          </li>
+
+          <li>
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Transparent monitoring for government authorities.</span>
+          </li>
+
+          <li>
+            <i class="bi bi-check-circle-fill"></i>
+            <span>AI powered decision support for legal professionals.</span>
+          </li>
+        </ul>
+
+        <img src="{% static 'img/working-4.jpg' %}" class="img-fluid rounded-4" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Technology Section -->
+<section id="services" class="services section">
+  <div class="container section-title">
+    <h2>Core Technologies</h2>
+    <p>Technologies Used in Justice AI System</p>
+  </div>
+
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-xl-4 col-md-6">
+        <div class="service-item">
+          <div class="icon">
+            <i class="bi bi-cpu"></i>
+          </div>
+
+          <h3>Machine Learning</h3>
+
+          <p>
+            ML algorithms analyze case patterns, predict outcomes, and assist in
+            legal decision making.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-xl-4 col-md-6">
+        <div class="service-item">
+          <div class="icon">
+            <i class="bi bi-link-45deg"></i>
+          </div>
+
+          <h3>Blockchain Records</h3>
+
+          <p>
+            All legal transactions are recorded on blockchain ensuring
+            tamper-proof case history and evidence tracking.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-xl-4 col-md-6">
+        <div class="service-item">
+          <div class="icon">
+            <i class="bi bi-shield-lock"></i>
+          </div>
+
+          <h3>Secure Authentication</h3>
+
+          <p>
+            Role based authentication system for citizens, lawyers, and admins
+            ensuring secure access.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

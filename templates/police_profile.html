@@ -1,0 +1,125 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Police Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div class="dashboard-header">
+      <i class="fas fa-shield-alt"></i> Police Dashboard
+    </div>
+
+    <div class="dashboard-container">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <h4>Police Panel</h4>
+
+        <ul>
+          <li>
+            <a href="{% url 'police_dashboard' %}">
+              <i class="fa-solid fa-house"></i>
+              Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a class="active" href="{% url 'police_profile' %}">
+              <i class="fa-solid fa-user"></i>
+              My Profile
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'created_cases' %}">
+              <i class="fa-solid fa-folder-open"></i>
+              Created Cases
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'case_history' %}">
+              <i class="fa-solid fa-clock-rotate-left"></i> Case History
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'log_out' %}">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-content">
+        <h2 class="welcome-title">My Profile</h2>
+
+        <!-- PROFILE CARD -->
+        <div class="profile-wrapper">
+          <div class="profile-card">
+            <div class="profile-accent"></div>
+
+            <!-- PROFILE IMAGE -->
+            <div class="profile-image">
+              <img src="{% static 'img/person_5.jpg' %}" alt="Profile Image" />
+            </div>
+
+            <!-- NAME -->
+            <h3 class="profile-name">{{ police.full_name }}</h3>
+
+            <!-- USERNAME -->
+            <p class="profile-username">@{{ request.user.username }}</p>
+
+            <!-- PROFILE INFORMATION -->
+            <div class="profile-info">
+              <div class="info-row">
+                <span>Email</span>
+                <strong>{{ police.email }}</strong>
+              </div>
+
+              <div class="info-row">
+                <span>Phone</span>
+                <strong>{{ police.phone }}</strong>
+              </div>
+
+              <div class="info-row">
+                <span>Address</span>
+                <strong>{{ police.address }}</strong>
+              </div>
+
+              <div class="info-row">
+                <span>Joined</span>
+                <strong>{{ police.created_at }}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{% static 'js/dashboard.js' %}"></script>
+  </body>
+</html>

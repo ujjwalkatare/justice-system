@@ -1,0 +1,220 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>StegoExpert - All Cases</title>
+
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <div class="dashboard-header">
+    <i class="fa-solid fa-user-secret"></i> Justice Intelligence System
+  </div>
+
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <h4>StegoExpert Panel</h4>
+
+      <ul>
+        <li><a href="{% url 'stegoexpert_dashboard' %}"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="{% url 'stegoexpert_profile' %}"><i class="fa-solid fa-user"></i> My Profile</a></li>
+        <li><a class="active" href="{% url 'stegoexpert_all_cases' %}"><i class="fa-solid fa-briefcase"></i> All
+            Cases</a></li>
+        <li><a href="{% url 'stegoexpert_case_history' %}"><i class="fa-solid fa-clock-rotate-left"></i> Case
+            History</a></li>
+        <li><a href="{% url 'log_out' %}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+
+      <h2 class="welcome-title">All Cases</h2>
+
+      <div class="card shadow-sm border-0" style="border-radius:14px;">
+        <div class="card-body">
+
+          <div class="table-responsive">
+            <table class="table align-middle">
+
+              <!-- HEADER -->
+              <thead style="background:#f8f9fc; font-size:13px; text-transform:uppercase; color:#6c757d;">
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Type</th>
+                  <th>Accused</th>
+                  <th>Victim</th>
+                  <th>Date</th>
+                  <th>Jury</th>
+                  <th>Evidence</th>
+                  <th>Status</th>
+                  <th class="text-center">Action</th>
+                </tr>
+              </thead>
+
+              <!-- BODY -->
+              <tbody>
+                {% for case in cases %}
+                <tr style="white-space: nowrap;" onmouseover="this.style.background='#f1f5ff'"
+                  onmouseout="this.style.background='white'">
+
+                  <td><strong>#{{ case.id }}</strong></td>
+
+                  <td style="max-width:150px; overflow:hidden; text-overflow:ellipsis;">
+                    {{ case.case_title }}
+                  </td>
+
+                  <td>{{ case.case_type }}</td>
+
+                  <td style="max-width:120px; overflow:hidden; text-overflow:ellipsis;">
+                    {{ case.accused_name }}
+                  </td>
+
+                  <td style="max-width:120px; overflow:hidden; text-overflow:ellipsis;">
+                    {{ case.victim_name }}
+                  </td>
+
+                  <td>{{ case.case_date|date:"M d, Y" }}</td>
+
+                  <td style="max-width:150px; overflow:hidden; text-overflow:ellipsis;">
+                    {% if case.jury_options %}
+                    {{ case.jury_options }}
+                    {% else %}
+                    <span style="color:gray;">No Opinion</span>
+                    {% endif %}
+                  </td>
+
+                  <!-- ✅ EVIDENCE (FIXED INSIDE TD) -->
+                  <td>
+                    <div style="display:flex; gap:5px; align-items:center;">
+
+                      {% if case.evidence_file %}
+                      <a href="{{ case.evidence_file.url }}" target="_blank" style="display:inline-flex; align-items:center; gap:4px;
+      background:#000821; color:white;
+      padding:3px 8px;
+      border-radius:5px;
+      font-size:11px;
+      text-decoration:none;">
+                        <i class="fa-solid fa-eye" style="font-size:10px;"></i>
+                        View
+                      </a>
+                      {% endif %}
+
+                      {% if case.evidence_file_2 %}
+                      <a href="{{ case.evidence_file_2.url }}" target="_blank" style="display:inline-flex; align-items:center; gap:4px;
+      background:#000821; color:white;
+      padding:3px 8px;
+      border-radius:5px;
+      font-size:11px;
+      text-decoration:none;">
+                        <i class="fa-solid fa-eye" style="font-size:10px;"></i>
+                        View
+                      </a>
+                      {% endif %}
+
+                      {% if not case.evidence_file and not case.evidence_file_2 %}
+                      <span style="color:gray; font-size:11px;">None</span>
+                      {% endif %}
+
+                    </div>
+                  </td>
+
+                  <!-- STATUS -->
+                  <td>
+                    {% if case.status == "Approved" %}
+                    <span
+                      style="background:#e6f9f0; color:#00a65a; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:600;">
+                      Approved
+                    </span>
+                    {% elif case.status == "Rejected" %}
+                    <span
+                      style="background:#ffe6e6; color:#e53935; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:600;">
+                      Rejected
+                    </span>
+                    {% else %}
+                    <span
+                      style="background:#fff4e5; color:#ff9800; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:600;">
+                      Pending
+                    </span>
+                    {% endif %}
+                  </td>
+
+                  <td class="text-center" style="white-space: nowrap;">
+
+                    <div
+                      style="display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: nowrap;">
+
+                      <!-- EDIT -->
+                      <a href="{% url 'stegoexpert_edit_case' case.id %}" style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+             background: white; border: 1px solid #e2e8f0; border-radius: 6px;
+             color: #1e293b; font-size: 11px; text-decoration: none; white-space: nowrap;">
+                        <i class="fa-solid fa-pen"></i>
+                        <span>Edit</span>
+                      </a>
+
+                      <!-- ONLY IF PENDING -->
+                      {% if case.status == "Pending" %}
+                      <form method="POST" style="display: flex; gap: 6px; margin: 0; flex-wrap: nowrap;">
+                        {% csrf_token %}
+                        <input type="hidden" name="case_id" value="{{ case.id }}">
+
+                        <button name="action" value="approve" style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+               background: white; border: 1px solid #e2e8f0; border-radius: 6px;
+               color: #10b981; font-size: 11px; white-space: nowrap;">
+                          <i class="fa-solid fa-check"></i>
+                          <span>Approve</span>
+                        </button>
+
+                        <button name="action" value="reject" style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+               background: white; border: 1px solid #e2e8f0; border-radius: 6px;
+               color: #ef4444; font-size: 11px; white-space: nowrap;">
+                          <i class="fa-solid fa-xmark"></i>
+                          <span>Reject</span>
+                        </button>
+                      </form>
+                      {% endif %}
+
+                    </div>
+
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- SweetAlert -->
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+  {% if messages %}
+  {% for message in messages %}
+  <script>
+    swal({
+      title: "{{ message|escapejs }}",
+      icon: "{{ message.tags|default:'success' }}",
+      button: "OK",
+    });
+  </script>
+  {% endfor %}
+  {% endif %}
+
+</body>
+
+</html>

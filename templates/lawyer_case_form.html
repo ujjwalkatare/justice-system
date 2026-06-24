@@ -1,0 +1,168 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Register Case</title>
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div class="dashboard-header">
+      <i class="fa-solid fa-scale-balanced"></i>
+      Justice Intelligence System
+    </div>
+
+    <div class="dashboard-container">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <h4>Lawyer Panel</h4>
+
+        <ul>
+          <li>
+            <a href="{% url 'lawyer_dashboard' %}">
+              <i class="fa-solid fa-chart-line"></i>
+              Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'lawyer_profile' %}">
+              <i class="fa-solid fa-user"></i>
+              My Profile
+            </a>
+          </li>
+
+          <li>
+            <a class="active" href="{% url 'lawyer_case_form' %}">
+              <i class="fa-solid fa-folder-open"></i>
+              Case Requests
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'lawyer_case_history' %}">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              Case History
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'log_out' %}">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-content">
+        <h2 class="welcome-title">Register New Case</h2>
+
+        <div class="ngo-card">
+          <div class="ngo-accent"></div>
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Case Title</label>
+
+                <input
+                  type="text"
+                  name="case_title"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Case Type</label>
+
+                <select name="case_type" class="form-control" required>
+                  <option value="">Select Case Type</option>
+
+                  <option>Criminal Case</option>
+                  <option>Civil Case</option>
+                  <option>Cyber Crime</option>
+                  <option>Property Dispute</option>
+                  <option>Family Case</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Accused Name</label>
+
+                <input
+                  type="text"
+                  name="accused_name"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Victim Name</label>
+
+                <input
+                  type="text"
+                  name="victim_name"
+                  class="form-control"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label>Description</label>
+
+              <textarea
+                name="description"
+                rows="4"
+                class="form-control"
+                required
+              ></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label>Date</label>
+
+              <input
+                type="date"
+                name="case_date"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <button type="submit" class="donate-btn">Submit Case</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard JS -->
+    <script src="{% static 'js/dashboard.js' %}"></script>
+  </body>
+</html>

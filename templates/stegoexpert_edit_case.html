@@ -1,0 +1,204 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Case</title>
+
+  <!-- Dashboard CSS -->
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    /* ✅ Fix scroll ONLY for this page */
+
+    body {
+      overflow-y: auto !important;
+    }
+
+    .main-content {
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    .dashboard-container {
+      min-height: 100vh;
+    }
+
+    /* Extra spacing */
+    .card-box {
+      margin-bottom: 50px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <div class="dashboard-header">
+    <i class="fa-solid fa-user-secret"></i> StegoExpert Dashboard
+  </div>
+
+  <!-- ================= LAYOUT ================= -->
+  <div class="dashboard-container">
+    <!-- ================= SIDEBAR ================= -->
+    <div class="sidebar">
+      <h4>StegoExpert Panel</h4>
+
+      <ul>
+        <li>
+          <a href="{% url 'stegoexpert_dashboard' %}">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'stegoexpert_profile' %}">
+            <i class="fa-solid fa-user"></i>
+            My Profile
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'stegoexpert_all_cases' %}" class="active">
+            <i class="fa-solid fa-briefcase"></i>
+            All Cases
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'stegoexpert_case_history' %}">
+            <i class="fa-solid fa-clock-rotate-left"></i> Case History
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'log_out' %}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="main-content">
+      <h2 class="welcome-title">Edit Case</h2>
+
+      <!-- ================= FORM CARD ================= -->
+      <div class="card-box">
+        <form method="POST" enctype="multipart/form-data" class="custom-form">
+          {% csrf_token %}
+
+          <!-- Case Title -->
+          <div class="form-group">
+            <label>Case Title</label>
+            <input type="text" name="case_title" value="{{ case.case_title }}" />
+          </div>
+
+          <!-- Case Type -->
+          <div class="form-group">
+            <label>Case Type</label>
+            <select name="case_type">
+              <option selected>{{ case.case_type }}</option>
+              <option>Criminal Case</option>
+              <option>Civil Case</option>
+              <option>Cyber Crime</option>
+              <option>Property Dispute</option>
+              <option>Family Case</option>
+            </select>
+          </div>
+
+          <!-- Accused -->
+          <div class="form-group">
+            <label>Accused Name</label>
+            <input type="text" name="accused_name" value="{{ case.accused_name }}" />
+          </div>
+
+          <!-- Victim -->
+          <div class="form-group">
+            <label>Victim Name</label>
+            <input type="text" name="victim_name" value="{{ case.victim_name }}" />
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label>Description</label>
+            <textarea name="description">{{ case.description }}</textarea>
+          </div>
+
+          <!-- ✅ JURY OPTIONS (NEW 🔥) -->
+          <div class="form-group">
+            <label>Jury Options (Optional)</label>
+            <textarea name="jury_options" placeholder="Enter jury opinion...">
+{{ case.jury_options }}</textarea>
+          </div>
+
+          <!-- Date -->
+          <div class="form-group">
+            <label>Case Date</label>
+            <input type="date" name="case_date" value="{{ case.case_date|date:'Y-m-d' }}" />
+          </div>
+
+          <!-- ================= EVIDENCE 1 ================= -->
+          <div class="form-group">
+            <label>Evidence Name</label>
+            <input type="text" name="evidence_name" value="{{ case.evidence_name }}">
+          </div>
+
+          <div class="form-group">
+            <label>Upload Evidence</label>
+            <input type="file" name="evidence_file">
+
+            {% if case.evidence_file %}
+            <p>Current: <a href="{{ case.evidence_file.url }}" target="_blank">View File</a></p>
+            {% endif %}
+          </div>
+
+          <!-- ================= EVIDENCE 2 ================= 🔥 -->
+          <div class="form-group">
+            <label>Evidence Name 2</label>
+            <input type="text" name="evidence_name_2" value="{{ case.evidence_name_2 }}">
+          </div>
+
+          <div class="form-group">
+            <label>Upload Evidence 2</label>
+            <input type="file" name="evidence_file_2">
+
+            {% if case.evidence_file_2 %}
+            <p>Current: <a href="{{ case.evidence_file_2.url }}" target="_blank">View File</a></p>
+            {% endif %}
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="submit-btn">
+            <i class="fa-solid fa-floppy-disk"></i> Update Case
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JS ================= -->
+  <script src="{% static 'js/dashboard.js' %}"></script>
+  <!-- ✅ SweetAlert CDN -->
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+  <!-- ✅ Django Messages Popup -->
+  {% if messages %}
+  {% for message in messages %}
+  <script>
+    swal({
+      title: "{{ message|escapejs }}",
+      icon: "{{ message.tags }}",
+      button: "OK",
+    });
+  </script>
+  {% endfor %}
+  {% endif %}
+</body>
+
+</html>

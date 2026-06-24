@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block body_class %}dark-header{% endblock %}
+
+{% block content %}
+
+<section class="about section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card shadow-lg p-4">
+          <h3 class="text-center mb-4">Lawyer Registration</h3>
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  name="full_name"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Phone</label>
+                <input type="text" name="phone" class="form-control" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Specialization</label>
+                <input
+                  type="text"
+                  name="specialization"
+                  class="form-control"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Bar Council ID</label>
+                <input
+                  type="text"
+                  name="bar_council_id"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Experience (Years)</label>
+                <input
+                  type="number"
+                  name="experience_years"
+                  class="form-control"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label>Office Address</label>
+              <textarea
+                name="office_address"
+                class="form-control"
+                rows="3"
+                required
+              ></textarea>
+            </div>
+
+            <hr />
+
+            <h5>Login Credentials</h5>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Username</label>
+                <input
+                  type="text"
+                  name="username"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Password</label>
+                <input
+                  type="password"
+                  name="password"
+                  class="form-control"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="text-center mt-3">
+              <button type="submit" class="btn btn-success px-4">
+                Register
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

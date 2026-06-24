@@ -1,0 +1,118 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Decision Result</title>
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* 🔥 Small Professional Improvements */
+      .ai-result-box {
+        background: #f9fafc;
+        border-left: 4px solid #ff4a17;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 14px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+      }
+
+      .case-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+    <div class="dashboard-header">
+      <i class="fa-solid fa-gavel"></i>
+      Justice Intelligence System
+    </div>
+
+    <div class="dashboard-container">
+      <!-- ================= SIDEBAR ================= -->
+      <div class="sidebar">
+        <h4>Jury Panel</h4>
+
+        <ul>
+          <li>
+            <a href="{% url 'jury_dashboard' %}">
+              <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'jury_profile' %}">
+              <i class="fa-solid fa-user"></i> Profile
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'jury_all_cases' %}">
+              <i class="fa-solid fa-briefcase"></i> All Cases
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'jury_completed_cases' %}">
+              <i class="fa-solid fa-check-circle"></i> Completed Cases
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'log_out' %}">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ================= MAIN CONTENT ================= -->
+      <div class="main-content">
+        <h2 class="welcome-title">AI Decision Result</h2>
+
+        <!-- ================= CARD ================= -->
+        <div class="card-box">
+          <!-- Case Title -->
+          <div class="case-title">
+            <i class="fa-solid fa-folder-open"></i>
+            {{ case.case_title }}
+          </div>
+
+          <hr />
+
+          <!-- AI RESULT -->
+          <div class="ai-result-box">{{ result }}</div>
+        </div>
+
+        <!-- ================= BACK BUTTON ================= -->
+        <div style="margin-top: 20px">
+          <a href="{% url 'jury_all_cases' %}" class="edit-btn">
+            ← Back to Cases
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{% static 'js/dashboard.js' %}"></script>
+  </body>
+</html>

@@ -1,0 +1,192 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Jury - All Cases</title>
+
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <i class="fa-solid fa-gavel"></i>
+    Justice Intelligence System
+  </div>
+
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <h4>Jury Panel</h4>
+
+      <ul>
+        <li><a href="{% url 'jury_dashboard' %}"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="{% url 'jury_profile' %}"><i class="fa-solid fa-user"></i> Profile</a></li>
+        <li><a class="active" href="{% url 'jury_all_cases' %}"><i class="fa-solid fa-briefcase"></i> All Cases</a></li>
+        <li><a href="{% url 'jury_completed_cases' %}"><i class="fa-solid fa-check-circle"></i> Completed Cases</a></li>
+        <li><a href="{% url 'log_out' %}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+
+      <h2 class="welcome-title">All Cases</h2>
+
+      <!-- CARD -->
+      <div class="card shadow-sm border-0" style="border-radius:14px;">
+        <div class="card-body">
+
+          <h5 style="font-weight:600; margin-bottom:20px;">
+            <i class="fa-solid fa-folder-open"></i> Case Records
+          </h5>
+
+          {% if cases %}
+
+          <div class="table-responsive">
+            <table class="table align-middle">
+
+              <!-- HEADER -->
+              <thead style="background:#f8f9fc; font-size:13px; text-transform:uppercase; color:#6c757d;">
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Type</th>
+                  <th>Accused</th>
+                  <th>Victim</th>
+                  <th>Date</th>
+                  <th>Evidence</th>
+                  <th>Status</th>
+                  <th class="text-center">Action</th>
+                </tr>
+              </thead>
+
+              <!-- BODY -->
+              <tbody>
+                {% for case in cases %}
+                <tr style="transition:0.2s;" onmouseover="this.style.background='#f1f5ff'"
+                  onmouseout="this.style.background='white'">
+
+                  <td><strong>#{{ case.id }}</strong></td>
+
+                  <td>{{ case.case_title }}</td>
+                  <td>{{ case.case_type }}</td>
+                  <td>{{ case.accused_name }}</td>
+                  <td>{{ case.victim_name }}</td>
+                  <td>{{ case.case_date|date:"M d, Y" }}</td>
+
+                  <!-- Evidence -->
+                  <td>
+                    {% if case.evidence_file %}
+                    <a href="{{ case.evidence_file.url }}" target="_blank"
+                      style="background:#000821; color:white; padding:5px 10px; border-radius:6px; font-size:12px; text-decoration:none;">
+                      <i class="fa-solid fa-eye"></i> View
+                    </a>
+                    {% else %}
+                    <span style="color:gray;">None</span>
+                    {% endif %}
+                  </td>
+
+                  <!-- Status -->
+                  <td>
+                    {% if case.status == "Approved" %}
+                    <span
+                      style="background:#e6f9f0; color:#00a65a; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:600;">
+                      Approved
+                    </span>
+                    {% else %}
+                    <span
+                      style="background:#fff4e5; color:#ff9800; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:600;">
+                      Pending
+                    </span>
+                    {% endif %}
+                  </td>
+
+                  <!-- Action -->
+                  <td class="text-center">
+
+                    {% if case.status == "Approved" %}
+                    <!-- ✅ AI BUTTON WITH LOADER -->
+                    <a href="{% url 'jury_ai_decision' case.id %}"
+                      onclick="showLoader()"
+                      style="display:inline-block; background:#ff4a17; color:white;
+                      border-radius:8px; padding:5px 12px; font-size:12px; text-decoration:none;">
+                      <i class="fa-solid fa-robot"></i> AI Decision
+                    </a>
+                    {% else %}
+                    <!-- ❌ DISABLED -->
+                    <button disabled
+                      style="background:#ccc; color:#666;
+                      border:none; border-radius:8px; padding:5px 12px; font-size:12px; cursor:not-allowed;">
+                      <i class="fa-solid fa-robot"></i> AI Decision
+                    </button>
+                    {% endif %}
+
+                  </td>
+
+                </tr>
+                {% endfor %}
+              </tbody>
+
+            </table>
+          </div>
+
+          {% else %}
+
+          <div class="text-center p-5">
+            <i class="fa-solid fa-folder-open fa-2x mb-3"></i>
+            <h5>No cases available</h5>
+          </div>
+
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 🔥 LOADER -->
+  <div id="loader" style="
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+  ">
+    <div style="
+      background:white;
+      padding:25px 40px;
+      border-radius:12px;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    ">
+      <div class="spinner-border text-danger"></div>
+      <p style="margin-top:10px;">Generating AI Decision...</p>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="{% static 'js/dashboard.js' %}"></script>
+
+  <script>
+    function showLoader() {
+      document.getElementById("loader").style.display = "flex";
+    }
+  </script>
+
+</body>
+</html>

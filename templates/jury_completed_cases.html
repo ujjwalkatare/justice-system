@@ -1,0 +1,192 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Jury - Completed Cases</title>
+
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="dashboard-header">
+  <i class="fa-solid fa-gavel"></i> Justice Intelligence System
+</div>
+
+<div class="dashboard-container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h4>Jury Panel</h4>
+
+    <ul>
+      <li><a href="{% url 'jury_dashboard' %}"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="{% url 'jury_profile' %}"><i class="fa-solid fa-user"></i> Profile</a></li>
+      <li><a href="{% url 'jury_all_cases' %}"><i class="fa-solid fa-briefcase"></i> All Cases</a></li>
+      <li><a class="active" href="{% url 'jury_completed_cases' %}"><i class="fa-solid fa-check-circle"></i> Completed Cases</a></li>
+      <li><a href="{% url 'log_out' %}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <h2 class="welcome-title">Completed Cases</h2>
+
+    <div class="card shadow-sm border-0" style="border-radius:14px;">
+      <div class="card-body">
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+
+            <!-- HEADER -->
+            <thead style="background:#f8f9fc; font-size:13px; text-transform:uppercase; color:#6c757d;">
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Accused</th>
+                <th>Victim</th>
+                <th>Date</th>
+                <th>Jury</th>
+                <th>Evidence</th>
+                <th>Status</th>
+                <th class="text-center">AI Result</th>
+              </tr>
+            </thead>
+
+            <!-- BODY -->
+            <tbody>
+              {% for case in cases %}
+              <tr style="white-space: nowrap;" onmouseover="this.style.background='#f1f5ff'"
+                onmouseout="this.style.background='white'">
+
+                <td><strong>#{{ case.id }}</strong></td>
+
+                <td style="max-width:150px; overflow:hidden; text-overflow:ellipsis;">
+                  {{ case.case_title }}
+                </td>
+
+                <td>{{ case.case_type }}</td>
+
+                <td style="max-width:120px; overflow:hidden;">
+                  {{ case.accused_name }}
+                </td>
+
+                <td style="max-width:120px; overflow:hidden;">
+                  {{ case.victim_name }}
+                </td>
+
+                <td>{{ case.case_date|date:"M d, Y" }}</td>
+
+                <td>
+                  {% if case.jury_options %}
+                    {{ case.jury_options }}
+                  {% else %}
+                    <span style="color:gray;">No Opinion</span>
+                  {% endif %}
+                </td>
+
+                <!-- EVIDENCE -->
+                <td>
+                  <div style="display:flex; gap:5px;">
+
+                    {% if case.evidence_file %}
+                    <a href="{{ case.evidence_file.url }}" target="_blank"
+                      style="background:#000821; color:white; padding:3px 8px; border-radius:5px; font-size:11px;">
+                      <i class="fa-solid fa-eye" style="font-size:10px;"></i> View
+                    </a>
+                    {% endif %}
+
+                    {% if case.evidence_file_2 %}
+                    <a href="{{ case.evidence_file_2.url }}" target="_blank"
+                      style="background:#000821; color:white; padding:3px 8px; border-radius:5px; font-size:11px;">
+                      <i class="fa-solid fa-eye" style="font-size:10px;"></i> View
+                    </a>
+                    {% endif %}
+
+                    {% if not case.evidence_file and not case.evidence_file_2 %}
+                    <span style="color:gray; font-size:11px;">None</span>
+                    {% endif %}
+
+                  </div>
+                </td>
+
+                <!-- STATUS -->
+                <td>
+                  <span style="background:#e6f9f0; color:#00a65a; padding:5px 12px;
+                  border-radius:20px; font-size:12px; font-weight:600;">
+                    {{ case.status }}
+                  </span>
+                </td>
+
+                <!-- AI RESULT -->
+                <td class="text-center">
+                  {% if case.ai_result %}
+                  <button onclick="openModal('{{ case.case_title|escapejs }}', `{{ case.ai_result|escapejs }}`)"
+                    style="display:inline-flex; align-items:center; gap:6px;
+                    padding:5px 10px; background:white; border:1px solid #e2e8f0;
+                    border-radius:6px; font-size:11px;">
+                    <i class="fa-solid fa-brain"></i> View
+                  </button>
+                  {% else %}
+                  <span style="color:gray;">Not Generated</span>
+                  {% endif %}
+                </td>
+
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="10" class="text-center text-muted" style="padding:20px;">
+                  <i class="fa-solid fa-folder-open"></i> No completed cases found.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="caseModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 id="modalTitle"></h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modalResult" style="white-space: pre-wrap;"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function openModal(title, result) {
+  document.getElementById("modalTitle").innerText = title;
+  document.getElementById("modalResult").innerText = result;
+  new bootstrap.Modal(document.getElementById('caseModal')).show();
+}
+</script>
+
+</body>
+</html>

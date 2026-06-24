@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Legal Analysis</title>
+
+    <!-- ✅ Your CSS -->
+    <link rel="stylesheet" href="/static/css/dashboard.css" />
+
+    <!-- Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- ✅ HEADER -->
+    <div class="dashboard-header">
+      <i class="fa-solid fa-scale-balanced"></i> Legal AI System
+    </div>
+
+    <div class="dashboard-container">
+      <!-- ✅ SIDEBAR (YOUR ORIGINAL - CORRECT LOGIC) -->
+      <div class="sidebar">
+        <h4>Lawyer Panel</h4>
+
+        <ul>
+          <li>
+            <a href="{% url 'lawyer_dashboard' %}">
+              <i class="fa-solid fa-chart-line"></i>
+              Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'lawyer_profile' %}">
+              <i class="fa-solid fa-user"></i>
+              My Profile
+            </a>
+          </li>
+
+          <!-- ✅ KEEP THIS ACTIVE -->
+          <li>
+            <a class="active" href="{% url 'lawyer_case_form' %}">
+              <i class="fa-solid fa-folder-open"></i>
+              Case Requests
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'lawyer_case_history' %}">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              Case History
+            </a>
+          </li>
+
+          <li>
+            <a href="{% url 'log_out' %}">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ✅ MAIN CONTENT -->
+      <div class="main-content">
+        <h2 class="welcome-title">AI Legal Analysis Result</h2>
+
+        <!-- ✅ RESULT CARD -->
+        <div class="card-box">
+          <div style="white-space: pre-wrap; line-height: 1.7; font-size: 15px">
+            {{ result }}
+          </div>
+        </div>
+
+        <!-- ✅ BACK BUTTON (IMPORTANT CHANGE) -->
+        <a
+          href="{% url 'lawyer_case_form' %}"
+          class="donate-btn"
+          style="margin-top: 20px; display: inline-block"
+        >
+          ← Back to Case Form
+        </a>
+      </div>
+    </div>
+
+    <!-- ✅ JS -->
+    <script src="/static/js/dashboard.js"></script>
+  </body>
+</html>

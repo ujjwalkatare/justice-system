@@ -1,0 +1,97 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Police Dashboard</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <i class="fas fa-shield-alt"></i> Police Dashboard
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <div class="dashboard-container">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <h4>Police Panel</h4>
+
+      <ul>
+        <li>
+          <a class="active" onclick="showSection('dashboard')">
+            <i class="fas fa-home"></i> Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'police_profile' %}">
+            <i class="fa-solid fa-user"></i>
+            My Profile
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'created_cases' %}">
+            <i class="fa-solid fa-folder-open"></i>
+            Created Cases
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'case_history' %}">
+            <i class="fa-solid fa-clock-rotate-left"></i> Case History
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'log_out' %}">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content dashboard-bg">
+      <!-- ========================= -->
+      <!-- DASHBOARD SECTION -->
+      <!-- ========================= -->
+
+      <div id="dashboard-section" class="content-section active-section">
+        <h2 style="font-weight: 600; font-size: 28px; color: #ffffff">
+          Welcome Police,
+          <span style="color: #ff4a17"> {{request.user.username}} </span>
+        </h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="{% static 'js/dashboard.js' %}"></script>
+  <!-- ✅ ADD HERE -->
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+  {% if messages %}
+  {% for message in messages %}
+  <script>
+    swal({
+      title: "{{ message|escapejs }}",
+      icon: "{{ message.tags }}",
+      button: "OK",
+    });
+  </script>
+  {% endfor %}
+  {% endif %}
+</body>
+</body>
+
+</html>

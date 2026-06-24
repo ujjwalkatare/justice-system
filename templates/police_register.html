@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block body_class %}dark-header{% endblock %}
+
+{% block content %}
+
+<section class="about section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow-lg p-4">
+          <h3 class="text-center mb-4">Police Registration</h3>
+
+          <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- 🔹 Basic Details -->
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Full Name</label>
+                <input type="text" name="full_name" class="form-control" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Phone</label>
+                <input type="text" name="phone" class="form-control" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Rank / Designation</label>
+                <input type="text" name="rank" class="form-control" placeholder="Inspector / SI / Constable" required />
+              </div>
+            </div>
+
+            <!-- 🏢 Police Station Details -->
+            <hr />
+            <h5>Police Station Details</h5>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Police Station Name</label>
+                <input type="text" name="station_name" class="form-control" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Station Code</label>
+                <input type="text" name="station_code" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Badge Number</label>
+                <input type="text" name="badge_number" class="form-control" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>ID Proof (Optional)</label>
+                <input type="file" name="id_proof" class="form-control" />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label>Station Address</label>
+              <textarea name="station_address" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <!-- 🔐 Login Credentials -->
+            <hr />
+            <h5>Login Credentials</h5>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Username</label>
+                <input type="text" name="username" class="form-control" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" required />
+              </div>
+            </div>
+
+            <!-- 🚀 Submit -->
+            <div class="text-center mt-3">
+              <button type="submit" class="btn btn-primary px-4">
+                Register
+              </button>
+            </div>
+
+            <!-- 📝 Note -->
+            <p class="text-center mt-3 text-muted">
+              Your account will be activated after admin verification.
+            </p>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
